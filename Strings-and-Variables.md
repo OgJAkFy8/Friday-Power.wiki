@@ -1,8 +1,3 @@
-## Welcome again to Friday Power
-
-### Today we are going to work with strings and variables.
-
-
 ### What is a string? 
 A string is a series of characters. See the examples below.  I am going to put all of them in single quotes (More on this later)
 ```PowerShell
@@ -28,7 +23,8 @@ $vehicleColor = Read-Host 'What color is it?'
 Write-Host "My $vehicle is $vehicleColor."
 ```
 
-Assigning the strings to variables is easy, there are just a few things to keep in mind.
+### Assigning the strings to variables
+This is easy, but there are a couple things to keep in mind.
 1. Use meaningful variable names, when possible
 1. Be mindful of how you assign the variable. Not all quotes are equal.
 
