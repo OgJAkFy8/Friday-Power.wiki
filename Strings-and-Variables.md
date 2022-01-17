@@ -64,7 +64,7 @@ Run the Get-Member again on our string variable.  All the methods that you are a
 $IsAString1 | Get-Member
 ```
 
-## That proves that we are working with are strings.  Now there are a lot of things you can do, so let's get to it.  
+### That proves that we are working with strings.  Now there are a lot of things you can do, so let's get to it.  
 
 The **Trim** command removes unwanted characters off the ends. By default, it is spaces.
 ```PowerShell
@@ -84,7 +84,7 @@ $Sentence.Trim().Length
 '####___+++,,,,,,ComputerName'.TrimStart('#','_','+',',')         
 ```
 
-Functions can be combined too.  For instance, we can remove the spaces from the sentence and correct it at the same time. The sentence is a string with 5 spaces on either end. The sentence states that it has five spaces.  We need to remove the spaces and changed the sentence.
+Functions can be combined too.  For instance, we can remove the spaces from the sentence and correct it at the same time. The **$sentence** is a string with 5 spaces on either end. The sentence states that it has five spaces.  We need to remove the spaces and changed the wording.
 Use the **trim** and **Replace** method.
 ```PowerShell
 # Trim the ends and replace "5" with "0"
@@ -100,12 +100,20 @@ $NewSentence.Replace('0',$TheAnswer)
 ```
 
 There are some problems that we need to address. First, is that it doesn't have 42 spaces, so we should correct it.  
-To do that we are going to have to add 42 spaces by typing ' ' 42 times.
-``` $NewSentence = "                                          This string has 42 spaces at each end.                                          "```
+To do that we are going to have to add 42 spaces by typing ' ' 42 times. 
+```PowerShell
+$NewSentence = "                                          This string has 42 spaces at each end.                                          "
+```
 
-That of course works, but not the best option.  It could lead to typos and makes the line of code really long.  Another way to get 42 spaces is to multiply a string of spaces (' ') 42 times and then concatenating (adding together) the string of **$NewSentence** and **' ' times 42**. To create those spaces multiply the string ``` ' '*42 ``` .
+That works, but not really the best option.  A better way is to multiply a string of spaces (' ') times 42.  
+```PowerShell
+' '*42 # it is that simple
+```
 
-Like so: ``` (' '*42)+$NewSentence+(' '*42) ```
+Now that we have "spaces" we need to add (concatenate) them to our **$NewSentence** String
+```PowerShell
+(' '*42)+$NewSentence+(' '*42)
+```
 
 And to continue on, we are going to assign the 42 spaces to a variable named $Pad and then change the sentence with **replace**
 ```PowerShell
@@ -114,55 +122,66 @@ $Pad+$NewSentence.Replace('0',$TheAnswer)+$Pad
 ```
 __There are some other ways to do the same thing, but this should give you an idea.__
 
-## Adding strings
+## Adding strings together
+Is just concatenation as you saw in the last example.  Take the following
+```PowerShell 
+$Pi = '3.14'
+$TheAnswer = '42'
+```
+Together you would expect 3.14 + 42 = 45.14
 
- is just concatenation as you saw in the last example.  Take the following 
-    $Pi = 3.14
-    $TheAnswer = 42
-    Together you would expect 3.14 + 42 = 45.14
+Let's add them together ``` $Pi+$TheAnswer ```.  Did you get what you expected? Or did you get '3.1442'?
 
-    Let's add them together
-#>
-$Pi+$TheAnswer 
-
-#Not as expected.  To get this to work you have to convert them to numbers (integers and floating-point decimals)
+The reason for this is that the two variables are strings and seen to the computer as **three point one four** and **forty-two**. Not, 3.14 and 42, so we have to convert them into numbers (integers and floating-point decimals).
+```PowerShell
 [float]$Pi+[int]$TheAnswer
 
+#OR
 
-<#
-    Quotes are important in PowerShell.  There are two types and one that gets confused. ('"`) The Single ('), the Double ("), and the backtick (`)
-#>
-#Start with single quotes
-'DIR#n#t$IsAString2' #Everything in the quotes are treated as a string
+$Pi = [float]$Pi
+$TheAnswer = [int]$TheAnswer
+$Pi+$TheAnswer
+```
 
-#Change it to double quotes
+### Quotes are important 
+There are two types and one that gets confused. ('"`) The Single ('), the Double ("), and the backtick (`)
+
+Start with single quotes
+```PowerShell
+'DIR#n#t$IsAString2' #Everything in the quotes is treated as a string
+```
+
+Change it to double quotes
+```PowerShell
 "DIR#n#t$IsAString2" #Allows you to put variables into your output string
+```
 
-#The backtick example. Change the (#) to a (`) left of #1 on the keyboard
+The backtick example. Change the (#) to a (`) left of #1 on the keyboard
+```PowerShell
 "DIR`n`t$IsAString2" #The backtick changes the 'n' to a 'newline' and 't' to a 'tab' character
+```
 
-<#
 The backtick has number of functions, but for now just know it is an escape character 
 `n = New line (ASCII 13)
 `t = Tab (ASCII 9)
-#>
 
-
-<#
-    Testing to see if the string contains a series of characters
-#>
-
+### Searching a String
+to see if it contains a series of characters
+```PowerShell
 $LongStringListOfFolders.Contains('Desktop')
-
 $LongStringListOfFolders.EndsWith('Desktop')
-
 $LongStringListOfFolders.StartsWith('Desktop')
+```
 
-#As of right now "$LongString" is still a string, so to get the word "Music", you can't just type $LongString[5].
+### Converting a string to an Array
+Right now, "$LongString" is a long string.  Everything between the quotes is one string.
+```PowerShell
 $LongStringListOfFolders[5]             #See what that gives you
+```
 
-#Convert a string list to an Array, then we have access to each item between the ',' as an indavidual string.
-#Of course Arrays are another topic, so we will leave it here.
+We are going to , so to get the word "Music", you can't just type $LongString[5].
+#Convert a string list to an Array, then we have access to each item between the ',' as an individual string.
+#Of course, Arrays are another topic, so we will leave it here.
 $LongStringListOfFolders.split(',')[5]  #Now try it again
 
 #But having access to an array means that all that stuff we did before, still works. 
