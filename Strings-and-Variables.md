@@ -99,7 +99,7 @@ Here is another manipulation using the variable **$TheAnswer** which currently e
 $NewSentence.Replace('0',$TheAnswer)
 ```
 
-There are a couple of problems that we should address. First is that it doesn't have 42 spaces, so we should correct it.  
+There are some problems that we need to address. First, is that it doesn't have 42 spaces, so we should correct it.  
 To do that we are going to have to add 42 spaces by typing ' ' 42 times.
 ``` $NewSentence = "                                          This string has 42 spaces at each end.                                          "```
 
@@ -112,11 +112,11 @@ And to continue on, we are going to assign the 42 spaces to a variable named $Pa
 $Pad = (' '*42)
 $Pad+$NewSentence.Replace('0',$TheAnswer)+$Pad
 ```
+__There are some other ways to do the same thing, but this should give you an idea.__
 
-#There are some other options, but that will be a "Friday Power on Formatting"
+## Adding strings
 
-<#
-    Adding strings is just concatenation as you saw in the last example.  Take the following 
+ is just concatenation as you saw in the last example.  Take the following 
     $Pi = 3.14
     $TheAnswer = 42
     Together you would expect 3.14 + 42 = 45.14
