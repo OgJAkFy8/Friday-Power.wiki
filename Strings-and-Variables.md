@@ -63,8 +63,9 @@ Run the Get-Member again on our string variable.  All the methods that you are a
 ```PowerShell
 $IsAString1 | Get-Member
 ```
+Now that we have verified, we are working with strings we can get started.
 
-### That proves that we are working with strings.  Now there are a lot of things you can do, so let's get to it.  
+### Working with Strings
 
 The **Trim** command removes unwanted characters off the ends. By default, it is spaces.
 ```PowerShell
@@ -178,6 +179,9 @@ Right now, "$LongString" is a long string.  Everything between the quotes is one
 ```PowerShell
 $LongStringListOfFolders[5]             #See what that gives you
 ```
+
+But it looks like a list.  
+
 
 We are going to , so to get the word "Music", you can't just type $LongString[5].
 #Convert a string list to an Array, then we have access to each item between the ',' as an individual string.
