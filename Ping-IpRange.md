@@ -1,3 +1,5 @@
+## Ping IpRange
+```PowerShell
 for($LastOctet = 0;$LastOctet -lt 10;$LastOctet++)
 {
   $ip = "192.168.0.$LastOctet"
@@ -119,4 +121,4 @@ Ping-IpRange @Splat
 Remember this is about making the code more readable with shorter lines.
  ###>
 
- #End -------------------------------------------- 
+```
