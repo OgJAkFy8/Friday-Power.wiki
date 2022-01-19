@@ -4,6 +4,7 @@ Using the following
 * TrimEnd
 * Replace
 
+### Example List 
 ```PowerShell
 $computerNames = 'WCSTRAA01
   ___WCSTRAA02
@@ -23,12 +24,15 @@ $computerNames = 'WCSTRAA01
   NEDIACA07
   NEDIACA08
 NEDIACA09'.Replace("`n",',')
+```
 
+### As a single line
+```PowerShell
 $ComputerList = $computerNames.Split(',').TrimStart('_','0',' ').Replace('CA','-').Replace('AA','-')
 ```
 
-
 ### As an advanced function 
+
 ```PowerShell
 function Optimize-List
 {
