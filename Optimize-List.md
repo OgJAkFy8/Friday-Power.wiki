@@ -4,27 +4,36 @@ Using the following
 * TrimEnd
 * Replace
 
-### Example List 
+#### Sample raw list that needs to be fixed.  This is what a list might look like if you were to copy and paste some computer names.
+Computer List
+BLUSTRAA01
+  ___BLUSTRAA02
+  BLUSTRAA03
+  ___BLUSTRAA04
+  BLUSTRAA05
+  ___BLUSTRAA06
+  BLUSTRAA07
+  ___BLUSTRAA08
+  000BLUSTRAA09
+  ___0000CHIDIACA01
+  000CHIDIACA02
+  CHIDIACA03
+  000CHIDIACA04
+  CHIDIACA05
+  CHIDIACA06
+  CHIDIACA07
+  CHIDIACA08
+CHIDIACA09
+
+Once you do that you need to **Wrap** the data in the following
 ```PowerShell
-$computerNames = 'WCSTRAA01
-  ___WCSTRAA02
-  WCSTRAA03
-  ___WCSTRAA04
-  WCSTRAA05
-  ___WCSTRAA06
-  WCSTRAA07
-  ___WCSTRAA08
-  000WCSTRAA09
-  ___0000NEDIACA01
-  000NEDIACA02
-  NEDIACA03
-  000NEDIACA04
-  NEDIACA05
-  NEDIACA06
-  NEDIACA07
-  NEDIACA08
-NEDIACA09'.Replace("`n",',')
+$ComputerList = '
+
+__**Pasted list of data**__ 
+
+'.Replace("`n",',')
 ```
+Now you can clean it up
 
 ### As a single line
 ```PowerShell
