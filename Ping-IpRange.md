@@ -9,7 +9,7 @@ for($LastOctet = 0;$LastOctet -lt 10;$LastOctet++)
   $ip = "192.168.0.$LastOctet"
   Write-Host -Object "Ping: $ip -- Responds:  $(Test-Connection -ComputerName $ip -Count 1 -Quiet)"
 }
-
+```
 
 ### As an advanced function using 
 * Mandatory Parameters
