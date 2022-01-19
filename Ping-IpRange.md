@@ -11,10 +11,10 @@ for($LastOctet = 0;$LastOctet -lt 10;$LastOctet++)
 }
 
 
-### As an advanced function using
-Mandatory Parameters
-For loop
-Test-Connection cmdlet
+### As an advanced function using 
+* Mandatory Parameters
+* For loop
+* Test-Connection cmdlet
 
 ```PowerShell
 function Ping-IpRange
