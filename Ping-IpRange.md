@@ -1,17 +1,17 @@
-### Examples of the following:
 * Assigning integers and strings to variables
 * Using a **for loop**
 * Using **Test-Connection** cmdlet
-
+### Simple Example
 ```PowerShell
 for($LastOctet = 0;$LastOctet -lt 10;$LastOctet++)
 {
   $ip = "192.168.0.$LastOctet"
   Write-Host -Object "Ping: $ip -- Responds:  $(Test-Connection -ComputerName $ip -Count 1 -Quiet)"
 }
+
 ```
 
-### As an advanced function using 
+### As an advanced function
 * Mandatory Parameters
 * For loop
 * Test-Connection cmdlet
