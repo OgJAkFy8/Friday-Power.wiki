@@ -82,7 +82,15 @@ function Optimize-List
   Return $CleanArray
 }
 ```
-### Now you can do this:  
+### Now you can do this  
 `Optimize-List -List $computerNames`  
+or 
+```PowerShell
+'  ___0000CHIDIACA01 
+  000CHIDIACA02 
+BLUSTRAA05 
+___BLUSTRAA06 
+  CHIDIACA03' | Optimize-List
+```
 
 
