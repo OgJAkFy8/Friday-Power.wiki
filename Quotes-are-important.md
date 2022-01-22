@@ -22,11 +22,12 @@ The backtick has number of functions, but for now just know it is an escape char
 The Backtick (`) operator is an escape character or word-wrap operator.  
 The later I am not a fan of because, it is not always clear if it is a single quote, a spec on your screen or dead pixel. It isn't always clearer in print, like a PowerShell textbook.
 
+```PowerShell
 "`$IsAString2`tis`t$IsAString2"
 
 "This `"string`" `$uses `r`n Backticks '``'"
 'This "string" $uses {0}{1} Formatting {2}' -f "`r","`n","'``'"
-
+```
 As used as above it is an escape character 
 `n = New line (ASCII 13)
 `t = Tab (ASCII 9)
