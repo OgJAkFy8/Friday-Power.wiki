@@ -73,11 +73,12 @@ $computerNames.Replace("`n",',').Split(',').TrimStart('_','0',' ').Replace('CA',
 function Optimize-List
 {
   param(
-    [Parameter(Mandatory = $true, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true)]
+    [Parameter(Mandatory,HelpMessage = 'As an Array', ValueFromPipeline, ValueFromPipelineByPropertyName)]
     [String[]]$List
   )
+  $trimmings = ('_',',','.','\','/','-','@',' ')
   $CommaString = $List.Replace("`n",',')
-  $CleanArray = $CommaString.Split(',').Trim('_',',','.','\','/','-','@',' ').TrimStart('0')
+  $CleanArray = $CommaString.Split(',').Trim($trimmings).TrimStart('0')
   Return $CleanArray
 }
 ```
