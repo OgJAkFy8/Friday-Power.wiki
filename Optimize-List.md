@@ -82,6 +82,7 @@ function Optimize-List
   Return $CleanArray
 }
 ```
-### Now you can do this `Optimize-List -List $computerNames`  
+### Now you can do this:  
+`Optimize-List -List $computerNames`  
 
 
