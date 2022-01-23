@@ -1,8 +1,9 @@
 Last week I needed to get everyone's email address as a semicolon separated list. 
 I didn't want to waste time stripping off the names, spaces, special characters. So, I expanded the email group in the Outlook "To" line and got a list that looked like this:   
 
-> Desktop <a@mail>;Documents <b@mail>;Downloads <c@mail>;Favorites <d@mail>;Links <e@mail>;Music <f@mail>;OneDrive <g@mail>;Pictures <h@mail>;Saved Games<i@mail>;Searches <j@mail>;testfile<k@mail> 
-
+``` 
+Desktop <a@mail>;Documents <b@mail>;Downloads <c@mail>;Favorites <d@mail>;Links <e@mail>;Music <f@mail>;OneDrive <g@mail>;Pictures <h@mail>;Saved Games<i@mail>;Searches <j@mail>;testfile<k@mail> 
+```
 
 
 ## The Plan 
