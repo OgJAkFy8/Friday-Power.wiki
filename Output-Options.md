@@ -67,7 +67,7 @@ Converts objects into a series of comma-separated value (CSV) strings and saves 
 Get-Alias | Export-Csv -Path ..\Outputs\PS-AliasList.csv.txt
 ```
 
-# So now you can import the CSV as such
+**So now you can import the CSV**
 ```PowerShell
 $AliasData = Import-Csv -Path ..\Outputs\PS-AliasList.csv.txt
 $AliasData.Name
