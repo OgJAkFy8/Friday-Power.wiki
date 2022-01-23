@@ -35,18 +35,5 @@ Get-Printer |
   Select-Object -Property * | 
   Select-Object Name,Type,PrinterStatus
 ```
-And for a cmdlet like
-```PowerShell
-Test-NetConnection -ComputerName github.com -TraceRoute -InformationLevel Detailed -ErrorAction Stop
-```
-Could be:
-```PowerShell
-$Splat = @{
-  ComputerName     = 'github.com'
-  TraceRoute       = $true
-  InformationLevel = 'Detailed'
-  ErrorAction      = 'Stop'
-}
-Test-NetConnection @Splat
-```
+
 Remember this is about making the code more readable with shorter lines.
