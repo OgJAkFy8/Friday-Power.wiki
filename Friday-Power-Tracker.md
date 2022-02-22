@@ -7,9 +7,17 @@
 1. Modules
     1. A module is a package that contains PowerShell members, such as cmdlets, providers, functions, workflows, variables, and aliases. 
 1. Outputs 
-    1. Here are a number of different output examples. Keeping in mind that these cmdlets can do more complex tasks or be more complex to use.
+   Talked about the different output cmdlets.  
+```PowerShell
+Clear-Host 
+Write-Host 
+Out-File 
+Write-Output 
+Out-GridView 
+Export-Csv 
+```
 1. Strings 
-    1. A string is a series of characters. See the examples below.  I am going to put all of them in single quotes (More on this later)
+    A string is a data type used in programming, such as an integer, but is used to represent text rather than numbers. It is comprised of a set of characters, spaces and numbers.  See the examples below.  
         1. 'My Documents'
 1. Filtering Outputs 
     1. A number of different output examples. Keeping in mind that these cmdlets can do more complex tasks or be more complex to use.
