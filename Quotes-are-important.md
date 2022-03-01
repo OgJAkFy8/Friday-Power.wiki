@@ -1,6 +1,7 @@
 There are two types and one that gets confused. 
 ```
-('"`) The Single ('), the Double ("), and the backtick (`)
+('"`) 
+The Single ('), the Double ("), and the backtick (`)
 ```
 Here are the variables used in the examples below
 ```PowerShell
