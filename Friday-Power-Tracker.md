@@ -11,9 +11,13 @@
     * Out-GridView   
     * Export-Csv  
 1. Strings - A string is a data type used in programming, such as an integer, but is used to represent text rather than numbers. 
+   1. [Strings](https://github.com/OgJAkFy8/Friday-Power/blob/main/FridayPower-Strings.ps1)
 1. Filtering Outputs - A number of different output examples. Keeping in mind that these cmdlets can do more complex tasks or be more complex to use.   
+   1. [Filtering Outputs](https://github.com/OgJAkFy8/Friday-Power/blob/main/FridayPower-Filters.ps1)
 1. Extracting Email Addresses - Get a list of semicolon separated emails from outlook "To" line  
-1. Creating Paths  
+   1. [Extracting-email-addresses](https://github.com/OgJAkFy8/Friday-Power/blob/main/FridayPower-HowExtractEmailAddress.ps1)
+1. Creating Paths 
+   1. [FridayPower-Paths](https://github.com/OgJAkFy8/Friday-Power/blob/main/FridayPower-Paths.ps1) 
  
 
 
