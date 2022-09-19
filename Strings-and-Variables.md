@@ -14,7 +14,7 @@ A type of code (Designated by a $ in PowerShell) that can be assigned different 
 
 We can work with the strings above, but they do become limiting when used in a static sentence.  
 ```PowerShell
-Write=Host "My car is blue."
+Write-Host "My car is blue."
 ```
 Of course, it prints "My car is blue" to the screen, but what happens when your car is not blue or that you have a blue bike?  Using variables, we are able to create a sentence that can be changed on the fly.  
 ```PowerShell
