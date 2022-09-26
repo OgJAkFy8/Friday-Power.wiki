@@ -61,6 +61,7 @@ if (!(Test-Path -Path $PROFILE)) {
 ## Ready Made Profile
 Here is the above full Profile Script, with testing.
 ```PowerShell
+Write-Host ('PS Version: {0}' -f $PSVersionTable.GitCommitId) -Cyan
 if(Test-Path H:\){
    # This will only attempt to load the profile if your H: drive is available
    Set-Location H:\
