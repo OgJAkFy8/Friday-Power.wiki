@@ -2,29 +2,28 @@ The PowerShell _Profile.ps1_ that is.  Do you make changes to your session every
 
 If so, read on.  Using the _profile.ps1_ allows you to save those customizations.  Whether it is to add commands, aliases, functions, variables, snap-ins, modules, PowerShell drives or change to a specific directory, each and every one can be loaded at start-up.
 
-PowerShell has a total of five profiles that it pulls from, but we are only going to focus on the _Current User, Current Host_ otherwise known as "your" profile.
+When you first install PowerShell, there are no profiles, but there is a $Profile variable. It's an object that points to the path where each profile to apply should be placed. PowerShell has a total of five profiles that it pulls from, but we are only going to focus on the _Current User, Current Host_ otherwise known as "your" profile. You can run ```$Profile | Select-Object *``` to see the profile types and the paths associated with them.
 * All Users, All Hosts - $PROFILE.AllUsersAllHosts
 * All Users, Current Host - $PROFILE.AllUsersCurrentHost
 * Current User, All Hosts - $PROFILE.CurrentUserAllHosts
 * Current User, Current Host - $PROFILE.CurrentUserCurrentHost
-* Current User, Current Host - $PROFILE 
-
+* Current User, Current Host - $PROFILE _An alias for the CurrentUserCurrentHost_ 
 
 ## Check and Create
 There are probably a few ways to do this but let's start by seeing if you have a profile file created.   
 ```PowerShell 
-Test-Path -Path $PROFILE  
+Test-Path -Path $PROFILE.CurrentUserCurrentHost  
 ``` 
-> _If this fails, then you might need to use the ```$PROFILE.CurrentUserCurrentHost``` variable. _  
 
 If the response is "False", then we can create it using Notepad.  The method will allow you to view it, edit it and create a new one all at one time.
 ```PowerShell
 Notepad $PROFILE
 ```
+or you can create a profile using a command like this one: ```New-Item -ItemType File -Path $Profile.CurrentUserCurrentHost -Force```.
 
 
 ## Writing your first customizations
-Now let’s start with something simple that most people do.  Change the directory.
+Start with something simple that most people do.  Change the directory.
 In PS (PowerShell) the CD command is an alias for ```Set-Location```, so we are going to add the following line to the Notepad document.
 ```PowerShell
 Set-Location H:\
@@ -35,9 +34,9 @@ When I started this series, (besides not having a real syllabus or appreciation 
 
 Attached is the text file of the “Tool” box that has been started. Save the file as **H:\MyScripts\Profile\ISEO.Tools.psm1** 
 
-Now from your PS console
+Open your Profile again with Notepad.  Add the line to the file
 ```PowerShell
-‘H:\MyScripts\Profile\ISEO.Tools.psm1’ | Add-Content $Profile
+ Import-Module H:\MyScripts\Profile\ISEO.Tools.psm1
 ```
 
 Exit PowerShell and restart it.  See if the tools have been loaded
@@ -57,13 +56,22 @@ if (!(Test-Path -Path $PROFILE)) {
 }
 ```
 
+## Ready Made Profile
+Here is the full Profile Script, with testing.
+```PowerShell
+if(Test-Path H:\){
+   # This will only attempt to load the profile if your H: drive is available
+   Set-Location H:\
+   if(Test-Path H:\MyScripts\Profile\ISEO.Tools.psm1){
+      Import-Module H:\MyScripts\Profile\ISEO.Tools.psm1
+   }
+}
+```
+
 ## Starting Over 
 In the event that you need to start over, here are two options.
 * Open the file and **clear** it, or enter ```Write-Host 'Profile Loaded'```
 * Remove-Item $PROFILE
-
-
-
 
 
 ## Troubleshooting 
