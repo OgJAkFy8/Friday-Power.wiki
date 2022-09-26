@@ -32,11 +32,13 @@ Save the file, then close and open PowerShell.  If everything went correctly the
 
 When I started this series, (besides not having a real syllabus or appreciation for the amount of time it would take), I was planning to have a group of “Tools” that you could add to your profile, so they would always be available.  Little scripts like ```Get-FsmoRoleHolders``` or ```Ping-IpRange``` are handy, but not if you have to search for them.  Loading them with your profile allows you to have them at your fingertips.
 
-Attached is the text file of the “Tool” box that has been started. Save the file as **H:\MyScripts\Profile\ISEO.Tools.psm1** 
+When I sent this as an email, I attached the following “Tool” box module that we started in the beginning:
+[OMCS.Tools.psm1](https://github.com/OgJAkFy8/Friday-Power/blob/main/Modules/OMCS.Tools.psm1)
+Save the file as **H:\MyScripts\Profile\OMCS.Tools.psm1** 
 
 Open your Profile again with Notepad.  Add the line to the file
 ```PowerShell
- Import-Module H:\MyScripts\Profile\ISEO.Tools.psm1
+ Import-Module H:\MyScripts\Profile\OMCS.Tools.psm1
 ```
 
 Exit PowerShell and restart it.  See if the tools have been loaded
@@ -62,8 +64,8 @@ Here is the above full Profile Script, with testing.
 if(Test-Path H:\){
    # This will only attempt to load the profile if your H: drive is available
    Set-Location H:\
-   if(Test-Path H:\MyScripts\Profile\ISEO.Tools.psm1){
-      Import-Module H:\MyScripts\Profile\ISEO.Tools.psm1
+   if(Test-Path H:\MyScripts\Profile\OMCS.Tools.psm1){
+      Import-Module H:\MyScripts\Profile\OMCS.Tools.psm1
    }
 }
 ```
