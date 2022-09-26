@@ -7,20 +7,20 @@ When you first install PowerShell, there are no profiles, but there is a $Profil
 * All Users, Current Host - $PROFILE.AllUsersCurrentHost
 * Current User, All Hosts - $PROFILE.CurrentUserAllHosts
 * Current User, Current Host - $PROFILE.CurrentUserCurrentHost
-* Current User, Current Host - $PROFILE _An alias for the CurrentUserCurrentHost_ 
 
 ## Check and Create
 There are probably a few ways to do this but let's start by seeing if you have a profile file created.   
 ```PowerShell 
-Test-Path -Path $PROFILE.CurrentUserCurrentHost  
+Test-Path -Path $PROFILE 
 ``` 
 
-If the response is "False", then we can create it using Notepad.  The method will allow you to view it, edit it and create a new one all at one time.
-```PowerShell
-Notepad $PROFILE
-```
-or you can create a profile using a command like this one: ```New-Item -ItemType File -Path $Profile.CurrentUserCurrentHost -Force```.
+> _Much of the time using just the **$PROFILE** works, but I have seen cases where you have to use the full path, so I started writing the full path **$PROFILE.CurrentUserCurrentHost** to reduce potential issues.  While working through this and you see **$PROFILE**, **$PROFILE.CurrentUserCurrentHost** is implied._
 
+
+If the **Test-Path** response is "False", then we can create it using Notepad.  This method will allow you to view it, edit it and create a new one all at one time.
+```PowerShell
+Notepad $PROFILE.CurrentUserCurrentHost 
+```
 
 ## Writing your first customizations
 Start with something simple that most people do.  Change the directory.
@@ -57,7 +57,7 @@ if (!(Test-Path -Path $PROFILE)) {
 ```
 
 ## Ready Made Profile
-Here is the full Profile Script, with testing.
+Here is the above full Profile Script, with testing.
 ```PowerShell
 if(Test-Path H:\){
    # This will only attempt to load the profile if your H: drive is available
@@ -70,7 +70,7 @@ if(Test-Path H:\){
 
 ## Starting Over 
 In the event that you need to start over, here are two options.
-* Open the file and **clear** it, or enter ```Write-Host 'Profile Loaded'```
+* Open the file and **delete** the contents, then save it.  
 * Remove-Item $PROFILE
 
 
